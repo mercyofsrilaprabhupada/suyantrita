@@ -1,0 +1,20 @@
+name: Publish library
+# Makes the download page "library-1" with one zip per work.
+on:
+  push:
+    branches: [library]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if gh release view library-1 >/dev/null 2>&1; then gh release upload library-1 *.zip --clobber
+          else gh release create library-1 *.zip --target library --latest=false --title "Library files" --notes-file README.md; fi
+          gh release view library-1 --json assets --jq '.assets[]|"\(.name) \(.size)"'
