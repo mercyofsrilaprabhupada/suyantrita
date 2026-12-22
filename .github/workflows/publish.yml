@@ -1,0 +1,38 @@
+name: Publish update
+# Runs when Suyantrita.apk is replaced. Checks the file, writes version.json and makes the release that every phone looks at.
+on:
+  push:
+    branches: [main]
+    paths: [Suyantrita.apk]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: publish }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CERT: 70009758c92a5a9c6f07c2b1672b86afe217765f6765ae7473de8b76c0cbcf75
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the app file
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/3* | sort -V | tail -1)
+          B=$($BT/aapt2 dump badging Suyantrita.apk | head -1)
+          ID=$(sed -n "s/.*name='\([^']*\)' versionCode.*/\1/p" <<<"$B"); CODE=$(sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" <<<"$B"); NAME=$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$B")
+          [ "$ID" = app.suyantrita ] || { echo "::error::This is not the Suyantrita app"; exit 1; }
+          GOT=$($BT/apksigner verify --print-certs Suyantrita.apk | sed -n 's/.*SHA-256 digest: //p' | head -1)
+          [ "$GOT" = "$CERT" ] || { echo "::error::Signed with a different key. Phones would refuse it"; exit 1; }
+          if $BT/aapt2 dump badging Suyantrita.apk | grep -q application-debuggable; then echo "::error::This is a test build"; exit 1; fi
+          OLD=$(gh release download --pattern version.json --output - 2>/dev/null | jq -r .code || echo 0); OLD=${OLD:-0}
+          [ "$CODE" -gt "$OLD" ] || { echo "::error::Version code $CODE is not newer than $OLD"; exit 1; }
+          jq -n --argjson code "$CODE" --arg name "$NAME" --arg sha "$(sha256sum Suyantrita.apk | cut -d' ' -f1)" --argjson size "$(stat -c %s Suyantrita.apk)" --rawfile n notes.txt \
+            '{code:$code,name:$name,sha256:$sha,size:$size,file:"Suyantrita.apk",notes:($n|split("\n")|map(select(length>0)))}' > version.json
+          cat version.json; echo "NAME=$NAME" >> $GITHUB_ENV
+      - name: Publish
+        run: |
+          git config user.name Suyantrita; git config user.email app@suyantrita.invalid
+          git add version.json; git commit -qm "Version $NAME" && git push || true
+          gh release create "v$NAME" Suyantrita.apk version.json --target main --title "Suyantrita $NAME" --notes-file notes.txt --latest
