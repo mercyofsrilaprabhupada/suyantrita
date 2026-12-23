@@ -1,14 +1,14 @@
 {
-  "code": 10,
-  "name": "1.5.1",
-  "sha256": "6e2798a188578c462d706866137d8af51c0cdabe156aca83491dafeec3dc5b2c",
-  "size": 4030911,
+  "code": 11,
+  "name": "1.6.0",
+  "sha256": "7da3878f9754c57fadbcf90607f704873a815d545b66355b9d3e4b904d4a2132",
+  "size": 4088514,
   "file": "Suyantrita.apk",
   "notes": [
-    "Your own reminders in the calendar, for birthdays, exams and classes. With your permission they also go to your Google Calendar, and yours come here",
-    "Highlight a line, and add tags or a note at once. Tap a tag to see everything with it",
-    "A day to think: if you choose, removing the app waits 24 hours and opens from 10 am to 8 pm (Lock page)",
-    "Ekādaśī and festivals for your city, five widgets, verse cards, a reading plan, and a weekly report as a PDF",
-    "A new quotation of Śrīla Prabhupāda each time you open the app"
+    "Ask: type a word or a question, such as milk or anger, and read Śrīla Prabhupāda's exact words from his books, lectures, letters and conversations (Library page)",
+    "A pause before an app opens, with one quotation to read, or close an app for some days (Lock page, App limits)",
+    "Steady timings: see how near to one time you sleep, wake, chant and read (Sleep page, and the weekly report)",
+    "Kirtans play on when you leave the app or the screen is off, and begin again where you left them",
+    "Find pastimes by year, place or devotee, and a guide to make the screen black and white"
   ]
 }
