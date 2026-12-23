@@ -8,7 +8,7 @@ addEventListener('message',e=>{if(e.source!==f.contentWindow)return;let d;try{d=
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page()
     for u in CH:
-        pg.route('https://localhost/*',lambda r,u=u:r.fulfill(status=200,content_type='text/html',body=PAGE.replace('{u}',u.replace('/','%2F'))));L=[]
+        pg.route('https://localhost/*',lambda r,_q,u=u:r.fulfill(status=200,content_type='text/html',body=PAGE.replace('{u}',u.replace('/','%2F'))));L=[]
         try:
             pg.goto('https://localhost/x');pg.wait_for_function('R===1',timeout=25000);time.sleep(1.5);pg.evaluate("q('getSounds')");pg.wait_for_function('S!==null',timeout=15000);S=pg.evaluate("S.map(x=>[x.id,x.title||'',x.permalink_url||'',x.duration||0,(x.user||{}).username||''])");L=S
         except Exception as e: L=[str(e)[:80]]
