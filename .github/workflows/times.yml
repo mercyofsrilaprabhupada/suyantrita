@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q faster-whisper numpy
+          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q faster-whisper numpy
           curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/LEC.zip
           python3 times.py ${{ matrix.model }} out ${{ matrix.list }} | tee out.txt
           mkdir -p s; cp -r out out.txt s/; cd s; git init -q -b times-out-${{ matrix.n }}; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; echo ${{ github.sha }} > SHA; git add -A; git commit -qm "Times"
