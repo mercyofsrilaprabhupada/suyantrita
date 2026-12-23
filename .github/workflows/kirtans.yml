@@ -1,0 +1,20 @@
+name: Newest kirtans
+# Once a week: asks the approved channels for their newest kirtans and adds them to listen.json. Lectures and blocked words stay out (kirtan/merge.py).
+on:
+  schedule:
+    - cron: '23 21 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: kirtans }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q playwright; playwright install --with-deps chromium > /dev/null 2>&1
+          python3 kirtan/look.py iskconbangalore fan-the-spark srila-prabhupada-vani charmcitykirtans forest-fire-kirtans windycitykirtans cityofangelskirtans ramanretikirtan jahnavi_harrison gokirtan themayapuris harekrishnaradio premasindhu kirtan-canberra concretejunglekirtan iskcondesiretree > /dev/null
+          python3 kirtan/merge.py listen.json found.json new.json; rm found.json; mv new.json listen.json; python3 -c "import json;L=json.load(open('listen.json'));assert L['v']>0 and len(L['tracks'])>=L['b'] and L['singers']"
+          git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add listen.json; git diff --cached --quiet || { git commit -qm "Newest kirtans"; git pull -q --rebase; git push -q; }
