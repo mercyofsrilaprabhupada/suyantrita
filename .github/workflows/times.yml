@@ -1,5 +1,5 @@
 name: Lecture times
-# Listens to Śrīla Prabhupāda's recordings on Vanipedia and notes when each word is spoken, so that the text can move with the voice.
+# Once for every talk: listens to Śrīla Prabhupāda's recordings on Vanipedia and notes when each word is spoken, so that the text can move with the voice.
 on:
   push:
     branches: [times]
@@ -9,19 +9,33 @@ concurrency: { group: times, cancel-in-progress: true }
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 345
     strategy:
       fail-fast: false
+      max-parallel: 14
       matrix:
-        include:
-          - { model: base.en, list: "51 133 795", n: b }
-          - { model: small.en, list: "51 133 795", n: s }
-          - { model: base.en, list: "437 1105 300 610", n: c }
+        n: ${{ fromJSON(github.event.head_commit.message).n }}
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q faster-whisper numpy
-          curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/LEC.zip
-          python3 times.py ${{ matrix.model }} out ${{ matrix.list }} | tee out.txt
-          mkdir -p s; cp -r out out.txt s/; cd s; git init -q -b times-out-${{ matrix.n }}; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; echo ${{ github.sha }} > SHA; git add -A; git commit -qm "Times"
+          for b in LEC CONV; do curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/$b.zip; done
+          python3 times.py $(python3 -c "import json;j=json.load(open('job.json'));print(j['m'],'out',*j['l'][${{ matrix.n }}::j['k']])") | tee out-${{ matrix.n }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.n }}
+          path: |
+            out
+            out-*.txt
+          retention-days: 5
+  keep:
+    needs: listen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, merge-multiple: true, path: s }
+      - run: |
+          cd s; cat out-*.txt > all.txt; rm out-*.txt; echo ${{ github.sha }} > SHA; git init -q -b times-data; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Times"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
