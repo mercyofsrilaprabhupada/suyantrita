@@ -1,41 +1,33 @@
-name: Lecture times
-# Once for every talk: listens to Śrīla Prabhupāda's recordings on Vanipedia and notes when each word is spoken, so that the text can move with the voice.
+name: Lecture times, trial
 on:
   push:
-    branches: [times]
+    branches: [times-lab]
 permissions:
   contents: write
-concurrency: { group: times, cancel-in-progress: true }
+concurrency: { group: times-lab, cancel-in-progress: true }
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
-    strategy:
-      fail-fast: false
-      max-parallel: 14
-      matrix:
-        n: ${{ fromJSON(github.event.head_commit.message).n }}
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - run: |
-          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q faster-whisper numpy
+          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper numpy
           for b in LEC CONV; do curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/$b.zip; done
-          python3 times.py $(python3 -c "import json;j=json.load(open('job.json'));print(j['m'],'out',*j['l'][${{ matrix.n }}::j['k']])") | tee out-${{ matrix.n }}.txt
+          python3 lab.py $(python3 -c "import json;print(*list(json.load(open('rough.json')))[${{ matrix.n }}::4])") 2>&1 | tee out-${{ matrix.n }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: part-${{ matrix.n }}
-          path: |
-            out
-            out-*.txt
-          retention-days: 5
+        with: { name: 'lab-${{ matrix.n }}', path: "out*", retention-days: 3 }
   keep:
     needs: listen
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        with: { pattern: part-*, merge-multiple: true, path: s }
+        with: { pattern: lab-*, merge-multiple: true, path: s }
       - run: |
-          cd s; cat out-*.txt > all.txt; rm out-*.txt; echo ${{ github.sha }} > SHA; git init -q -b times-data; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Times"
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b times-lab-data; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Trial"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
