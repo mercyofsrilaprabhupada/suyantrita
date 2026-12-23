@@ -1,0 +1,4 @@
+437 Śrīmad-Bhāgavatam 1.2.5 · Aligarh, 9 Oct 1976 | {'u': 'https://s3.amazonaws.com/vanipedia/full/1976/761009SB-ALIGARH_mono.mp3', 'd': 3063, 'n': 3809, 's': 52, 'e': [0.4, 1.5, 13.7], 'gap': [34, 79, 497], 'sec': [2, 194]}
+1105 Śrīmad-Bhāgavatam 6.1.66 · Vṛndāvana, 2 Sep 1975 | {'u': 'https://s3.amazonaws.com/vanipedia/full/1975/750902SB-VRNDAVAN.mp3', 'd': 1510, 'n': 2190, 's': 30, 'e': [0.5, 2.0, 9.4], 'gap': [41, 123, 6], 'sec': [1, 63]}
+300 Bhagavad-gītā 9.2 · Calcutta, 8 Mar 1972 | {'u': 'https://s3.amazonaws.com/vanipedia/full/1972/720308BG-CALCUTTA.mp3', 'd': 2858, 'n': 5277, 's': 42, 'e': [0.3, 1.3, 33.9], 'gap': [36, 6, 5], 'sec': [2, 163]}
+610 Śrīmad-Bhāgavatam 1.8.19 · Māyāpura, 29 Sep 1974 | {'u': 'https://s3.amazonaws.com/vanipedia/full/1974/740929SB-MAYAPUR.mp3', 'd': 2067, 'n': 3161, 's': 55, 'e': [0.4, 1.4, 5.2], 'gap': [43, 136, 4], 'sec': [1, 80]}
