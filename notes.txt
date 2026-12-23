@@ -1,5 +1,5 @@
+Swipe to turn the verse while reading: right to left for the next, left to right for the previous
+In books such as Kṛṣṇa Book the swipe turns a page. Up and down works as before
 Before a limited app opens, choose your time with one slider, from 5 to 90 minutes
-For a new student the settings come first, and the update after that
 Śrīla Prabhupāda’s words move with his voice in the lectures, with history and a link to share
 Over 400 kirtans, with new ones every week
-A password for the settings, and new activity buttons
