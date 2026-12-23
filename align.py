@@ -16,7 +16,7 @@ def emit(x):
     return torch.cat(out).numpy()
 def toks(w,norm):
     t=re.sub(r'[^A-Z]','',norm(w).upper());return [ID[c] for c in t]
-def fine(E,anch,W,norm,step=22.0,pad=2.0):
+def fine(E,anch,W,norm,step=22.0,pad=2.0,skip=()):
     """anch: rough places [(second, word)]. Returns {word: (second, chance)}"""
     T=len(E);end=T*HOP;P=[anch[0]]
     for q in anch[1:]:
@@ -28,7 +28,7 @@ def fine(E,anch,W,norm,step=22.0,pad=2.0):
         if b-a<2 or tb-ta>150: continue
         lo=max(0,int((ta-pad)/HOP));hi=min(T,int((tb+pad)/HOP));a0=max(0,a-3);b0=min(len(W)-1,b+3);seq=[STAR];own=[-1]
         for i in range(a0,b0+1):
-            k=toks(W[i],norm)
+            k=[] if i in skip else toks(W[i],norm)
             if not k: continue
             seq+=[SEP]*(len(seq)>1)+k;own+=[-1]*(len(own)>1)+[i]*len(k)
         seq.append(STAR);own.append(-1);e=E[lo:hi]

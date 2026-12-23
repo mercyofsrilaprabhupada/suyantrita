@@ -9,7 +9,7 @@ jobs:
   listen:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,7 +17,7 @@ jobs:
       - run: |
           sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper numpy
           for b in LEC CONV; do curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/$b.zip; done
-          python3 lab.py $(python3 -c "import json;print(*list(json.load(open('rough.json')))[${{ matrix.n }}::4])") 2>&1 | tee out-${{ matrix.n }}.txt
+          CHECK=1 python3 exact.py out $(python3 -c "import json;print(*json.load(open('list.json'))[${{ matrix.n }}::8])") 2>&1 | tee out-${{ matrix.n }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'lab-${{ matrix.n }}', path: "out*", retention-days: 3 }
