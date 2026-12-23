@@ -1,14 +1,14 @@
 {
-  "code": 8,
-  "name": "1.4.2",
-  "sha256": "480767f05daece5bbc9b56c3c8324694c33a15ebcc768f14f2360a00e64e06ca",
-  "size": 3809225,
+  "code": 9,
+  "name": "1.5.0",
+  "sha256": "86c88c71e56a3ff0fa36ba59e9fbe823f8b7dfb62d442ef9dd2111d1fbe4c247",
+  "size": 4018429,
   "file": "Suyantrita.apk",
   "notes": [
-    "Pastimes that never end: thousands of short ones from the biographies, always new. When all are read, begin again from the first",
-    "Your own buttons: add up to three activities, and hold and drag any button to move it (repaired for older phones)",
-    "All permissions one by one at the first start, with pictures for Android’s restricted settings",
-    "Check for update in Settings, and a notice when a new version is out",
-    "Listening finds more recordings, and offers others of the same day"
+    "Ekādaśī, festivals and the days of the ācāryas for your own city, with the whole month at a glance and reminders",
+    "Notes with tags: write as many as you like, tap a tag to find them, and export notes and highlights as a PDF",
+    "Last night’s sleep is asked first in the morning, and a quotation of Śrīla Prabhupāda opens the app, a new one every time",
+    "Five home screen widgets, verse cards, and a reading plan for any book",
+    "Weekly report as a PDF: you choose what to share. Lectures up to double speed, with a sleep timer, saved offline"
   ]
 }
