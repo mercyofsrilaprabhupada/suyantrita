@@ -1,14 +1,14 @@
 {
-  "code": 13,
-  "name": "1.7.1",
-  "sha256": "fb08b803ed7f180cd14edfe99064f6ecac5ad2d93239a716b8d7d3861f356798",
+  "code": 14,
+  "name": "1.7.2",
+  "sha256": "8e9bdbcaf8a1f4b6d6dafdbe3c879064f8acd77214c51856cff696e1658124b6",
   "size": 4109268,
   "file": "Suyantrita.apk",
   "notes": [
+    "Swipe to turn the verse while reading: right to left for the next, left to right for the previous",
+    "In books such as Kṛṣṇa Book the swipe turns a page. Up and down works as before",
     "Before a limited app opens, choose your time with one slider, from 5 to 90 minutes",
-    "For a new student the settings come first, and the update after that",
     "Śrīla Prabhupāda’s words move with his voice in the lectures, with history and a link to share",
-    "Over 400 kirtans, with new ones every week",
-    "A password for the settings, and new activity buttons"
+    "Over 400 kirtans, with new ones every week"
   ]
 }
