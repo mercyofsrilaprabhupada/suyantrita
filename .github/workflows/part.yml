@@ -1,0 +1,16 @@
+name: Times so far
+on:
+  push:
+    branches: [times-part]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, merge-multiple: true, path: s, run-id: 51261922542, github-token: "${{ github.token }}" }
+      - run: |
+          cd s; cat out-*.txt > all.txt; rm out-*.txt; git init -q -b times-part-data; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Times so far"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
