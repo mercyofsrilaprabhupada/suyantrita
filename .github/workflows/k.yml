@@ -1,0 +1,16 @@
+name: Kirtan list
+on:
+  push:
+    branches: [kirtan-trial]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q playwright; playwright install --with-deps chromium > /dev/null 2>&1
+          python3 look.py iskconbangalore iskconbangalore/sets/temple-daily-kirtan fan-the-spark srila-prabhupada-vani charmcitykirtans forest-fire-kirtans windycitykirtans cityofangelskirtans ramanretikirtan jahnavi_harrison gokirtan themayapuris harekrishnaradio niranjanaswami premasindhu kirtan-canberra concretejunglekirtan iskcondesiretree | tee log.txt
+          mkdir s; cp log.txt found.json s/; cd s; git init -q -b kirtan-found; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Found"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
