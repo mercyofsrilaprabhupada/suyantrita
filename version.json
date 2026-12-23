@@ -1,14 +1,14 @@
 {
-  "code": 12,
-  "name": "1.7.0",
-  "sha256": "1934272578b3dba0ddf7201cf3d4b73bf9a23912d1a6e58b220e775fbc2f15a4",
-  "size": 4105172,
+  "code": 13,
+  "name": "1.7.1",
+  "sha256": "fb08b803ed7f180cd14edfe99064f6ecac5ad2d93239a716b8d7d3861f356798",
+  "size": 4109268,
   "file": "Suyantrita.apk",
   "notes": [
-    "Śrīla Prabhupāda’s words move with his voice in the first 930 lectures and conversations. The others come by themselves.",
-    "What you heard: history, how much is left, and a link to share",
+    "Before a limited app opens, choose your time with one slider, from 5 to 90 minutes",
+    "For a new student the settings come first, and the update after that",
+    "Śrīla Prabhupāda’s words move with his voice in the lectures, with history and a link to share",
     "Over 400 kirtans, with new ones every week",
-    "New buttons: 15 minutes, College, Career skills, Ārati, Getting ready. Exercise has its own line in the reports.",
-    "A password for the settings, and a quiet pause with a quotation before every limited app"
+    "A password for the settings, and new activity buttons"
   ]
 }
