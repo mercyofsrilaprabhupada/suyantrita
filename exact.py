@@ -39,13 +39,13 @@ def one(id):
     if d<60: return {'bad':'no sound'}
     pr=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,bit_rate','-of','csv=p=0',o['u']],capture_output=True,text=True).stdout.strip()
     E=A.emit(x);t2=time.time();sk=silent(b,c);p=o['p'];ro=list(zip(p[::2],p[1::2]));res=both(E,ro,W,sk) if len(ro)>5 else (0,{},[]);r={'u':o['u'],'d':round(d,1),'n':len(W),'pr':pr,'s0':o['s'],'k0':res[0]};t3=time.time();C=[]
-    if CHECK or o['s']<30 or res[0]<.35*len(W):
+    if CHECK or res[0]<.35*len(W):
         H=T.hear(x,small());C=T.match(H,W);C=[(float(a),int(i)) for a,i in C];r['s1']=round(len(set(i for a,i in C))/len(W)*100)
-        if len(C)>20 and (o['s']<30 or res[0]<.35*len(W) or CHECK):
+        if len(C)>=12:
             q=both(E,C,W,sk);r['k1']=q[0]
             if CHECK: r['fine2']={k:(round(v[0],2),round(v[1],2)) for k,v in q[1].items()}
             if q[0]>res[0]*1.03 and not (CHECK and o['s']>=30): res=q;ro=C
-    t4=time.time();pts=P.points(res[1],W,ro,c=res[2]) if res[0]>40 else [];r['s']=round(100*res[0]/len(W)) if pts else 0
+    t4=time.time();pts=P.points(res[1],W,ro,c=res[2]) if res[0]>max(25,.12*len(W)) else [];r['s']=round(100*res[0]/len(W)) if pts else 0
     r['p']=[v for q in pts for v in q];r['sec']=[round(v) for v in(t1-t0,t2-t1,t3-t2,t4-t3)]
     if CHECK: r['small']=[(round(a,2),i) for a,i in C];r['fine']={k:(round(v[0],2),round(v[1],2)) for k,v in res[1].items()}
     return r
