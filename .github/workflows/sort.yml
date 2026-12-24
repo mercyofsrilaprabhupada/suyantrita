@@ -1,0 +1,14 @@
+name: Sort
+on:
+  push:
+    branches: [sort]
+permissions:
+  contents: write
+concurrency: { group: sort, cancel-in-progress: true }
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for q in "Qwen3.5 GGUF" "gemma-4 GGUF" "Qwen3 8B GGUF" "gpt-oss-20b GGUF" "Qwen3.6 GGUF" "Ministral GGUF"; do echo "== $q"; curl -s -G "https://huggingface.co/api/models" --data-urlencode "search=$q" -d sort=downloads -d limit=14 | python3 -c "import json,sys;[print(m['id'],m.get('downloads')) for m in json.load(sys.stdin)]"; done
+          free -g; nproc; curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | grep -o '"name": "[^"]*ubuntu[^"]*"'
