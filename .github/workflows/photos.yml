@@ -1,0 +1,31 @@
+name: Photo sets
+# Every two months the phones get another set of photographs (photos/rotate.py). When the right set is there already, nothing happens.
+on:
+  schedule:
+    - cron: '37 20 2,12 * *'
+  workflow_dispatch:
+    inputs:
+      month: { description: "Try another month, e.g. 2027-03 (nothing is published)", required: false }
+permissions:
+  contents: write
+concurrency: { group: photos }
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TRY: ${{ inputs.month }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: library, path: lib }
+      - run: |
+          K=$(python3 photos/rotate.py listen.json lib "$TRY"); [ -n "$K" ] || { echo "The right set is there already"; exit 0; }
+          echo "Set $K"; S=$(sha256sum lib/PIC.zip | cut -d' ' -f1); git diff --stat
+          [ -z "$TRY" ] || { echo "Only a try, nothing is published"; exit 0; }
+          git config --global user.name Suyantrita; git config --global user.email app@suyantrita.invalid
+          (cd lib && git add PIC.zip && { git diff --cached --quiet || { git commit -qm "Photo set $K"; git push -q origin HEAD:library; }; })
+          gh release upload library-1 lib/PIC.zip --clobber
+          for i in 1 2 3 4 5 6; do sleep 10; [ "$(curl -sL https://github.com/$GITHUB_REPOSITORY/releases/download/library-1/PIC.zip | sha256sum | cut -d' ' -f1)" = "$S" ] && break; [ $i = 6 ] && { echo "::error::The new set did not arrive"; exit 1; }; done
+          git add listen.json; git commit -qm "Photo set $K"; git pull -q --rebase; git push -q
