@@ -10,5 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for q in "Qwen3.5 GGUF" "gemma-4 GGUF" "Qwen3 8B GGUF" "gpt-oss-20b GGUF" "Qwen3.6 GGUF" "Ministral GGUF"; do echo "== $q"; curl -s -G "https://huggingface.co/api/models" --data-urlencode "search=$q" -d sort=downloads -d limit=14 | python3 -c "import json,sys;[print(m['id'],m.get('downloads')) for m in json.load(sys.stdin)]"; done
-          free -g; nproc; curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | grep -o '"name": "[^"]*ubuntu[^"]*"'
+          for q in "Qwen3.5" "gemma-4" "Qwen3-8B" "gpt-oss-20b" "Qwen3.6" "gemma-3-12b"; do echo "== $q"; curl -sL "https://huggingface.co/api/models?search=$q%20GGUF&sort=downloads&direction=-1&limit=14" > a.json; python3 -c "import json;d=json.load(open('a.json'));print(d if isinstance(d,dict) else [m['id'] for m in d])" || head -c 300 a.json; done
+          free -g; nproc; curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | grep -o '"name": "[^"]*ubuntu[^"]*"' || true
