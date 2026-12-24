@@ -1,0 +1,33 @@
+name: Find
+on:
+  push:
+    branches: [find]
+permissions:
+  contents: write
+concurrency: { group: find, cancel-in-progress: true }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 19, matrix: { n: [0,1,2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export GH_TOKEN=${{ github.token }}; for t in $(gh release list -R ggml-org/llama.cpp -L 12 --json tagName -q '.[].tagName'); do gh release download $t -R ggml-org/llama.cpp -p '*bin-ubuntu-x64*' -O ll.bin && break; done
+          mkdir -p llama; (tar xzf ll.bin -C llama --strip-components=1 2>/dev/null || (unzip -qoj ll.bin -d llama)); chmod +x llama/*
+          for b in $(python3 -c "import json;print(*{a[0] for a in json.load(open('all.json'))})"); do gh release download library-1 -R ${{ github.repository }} -p $b.zip; done
+          python3 get.py unsloth/Qwen3.6-35B-A3B-GGUF 'UD-IQ3|UD-Q2_K_XL'
+          export LD_LIBRARY_PATH=$PWD/llama; python3 find.py ${{ matrix.n }}/3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'f-${{ matrix.n }}', path: 'out-*', retention-days: 5 }
+  keep:
+    needs: find
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, merge-multiple: true, path: s }
+      - run: |
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b find-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Found"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
