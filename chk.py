@@ -12,7 +12,7 @@ for f in fs:
         T=nm(x);S=set(T);G={tuple(T[i:i+3]) for i in range(len(T)-2)};R=[]
         for p in (.2,.45,.7):
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(L*p),'-t','100','-i','a.mp3','-ac','1','-ar','16000','c.wav'])
-            seg,_=M.transcribe('c.wav',language='hi',beam_size=2,condition_on_previous_text=False,vad_filter=True);t=' '.join(s.text for s in seg);w=nm(t)
+            import numpy as np,wave;wv=wave.open('c.wav');au=np.frombuffer(wv.readframes(wv.getnframes()),np.int16).astype(np.float32)/32768;seg,_=M.transcribe(au,language='hi',beam_size=2,condition_on_previous_text=False,vad_filter=True);t=' '.join(s.text for s in seg);w=nm(t)
             g=[tuple(w[i:i+3]) for i in range(len(w)-2)];R.append([len(w),round(sum(k in S for k in w)/max(1,len(w)),2),round(sum(k in G for k in g)/max(1,len(g)),2),t[:400]])
         o=dict(f=f,L=L,n=len(T),R=R)
     except Exception as e: o=dict(f=f,err=str(e))
