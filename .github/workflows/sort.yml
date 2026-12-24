@@ -6,9 +6,34 @@ permissions:
   contents: write
 concurrency: { group: sort, cancel-in-progress: true }
 jobs:
-  names:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: g26, r: unsloth/gemma-4-26B-A4B-it-GGUF, p: 'UD-Q3_K_M|UD-IQ3|Q3_K' }
+          - { n: g12, r: google/gemma-4-12B-it-qat-q4_0-gguf, p: 'gguf' }
+          - { n: q9, r: unsloth/Qwen3.5-9B-GGUF, p: 'UD-Q4_K_XL|Q4_K_M' }
+          - { n: q35, r: unsloth/Qwen3.6-35B-A3B-GGUF, p: 'UD-IQ3|UD-Q2_K_XL' }
+          - { n: g4, r: google/gemma-4-E4B-it-qat-q4_0-gguf, p: 'gguf' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U=$(curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | grep -o 'https://[^"]*bin-ubuntu-x64.tar.gz' | head -1); echo $U; mkdir -p llama && curl -sL "$U" | tar xz --strip-components=1 -C llama; ls llama | head -5
+          python3 get.py ${{ matrix.r }} '${{ matrix.p }}'; ls -la m.gguf
+          export LD_LIBRARY_PATH=$PWD/llama; LIM=3600 python3 judge.py pilot m.gguf ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'p-${{ matrix.n }}', path: 'out-*', retention-days: 3 }
+  keep:
+    needs: pilot
+    if: always()
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: p-*, merge-multiple: true, path: s }
       - run: |
-          for q in "Qwen3.5" "gemma-4" "Qwen3-8B" "gpt-oss-20b" "Qwen3.6" "gemma-3-12b"; do echo "== $q"; curl -sL "https://huggingface.co/api/models?search=$q%20GGUF&sort=downloads&direction=-1&limit=14" > a.json; python3 -c "import json;d=json.load(open('a.json'));print(d if isinstance(d,dict) else [m['id'] for m in d])" || head -c 300 a.json; done
-          free -g; nproc; curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | grep -o '"name": "[^"]*ubuntu[^"]*"' || true
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b sort-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Trial"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
