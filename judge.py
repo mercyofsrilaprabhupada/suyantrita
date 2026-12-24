@@ -60,7 +60,7 @@ def post(path,d,port=8080):
 def ask(title,text):
     w=text.split(); text=' '.join(w[:420]); r=post('/v1/chat/completions',{'messages':[{'role':'system','content':SYS},{'role':'user','content':f'Book: {title}\nPassage:\n{text}'}],'temperature':0,'max_tokens':40,'grammar':GR,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False,'reasoning_effort':'low'}}); return r['choices'][0]['message']['content']
 def serve(model):
-    p=subprocess.Popen(['./llama/llama-server','-m',model,'-c','4096','-t','4','--port','8080','--jinja','-np','1','-fa','on']+(['--reasoning-budget','0']),stdout=open('srv.log','w'),stderr=subprocess.STDOUT)
+    p=subprocess.Popen(['./llama/llama-server','-m',model,'-c','6144','-t','4','--port','8080','--jinja','-np','1','-fa','on']+(['--reasoning-budget','0']),stdout=open('srv.log','w'),stderr=subprocess.STDOUT)
     for _ in range(300):
         try: urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2); return p
         except Exception: time.sleep(2)

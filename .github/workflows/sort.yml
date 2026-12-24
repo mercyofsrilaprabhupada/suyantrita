@@ -6,19 +6,6 @@ permissions:
   contents: write
 concurrency: { group: sort, cancel-in-progress: true }
 jobs:
-  near:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu; pip install -q sentence-transformers
-          export GH_TOKEN=${{ github.token }}; for b in $(python3 -c "import json;print(*json.loads(open('more.js').read().split('window.MORE=')[1].rstrip(';\n'))['b'])"); do gh release download library-1 -R ${{ github.repository }} -p $b.zip; done
-          python3 near.py; wc -l out-near.txt
-      - uses: actions/upload-artifact@v4
-        with: { name: 'p-near', path: 'out-*', retention-days: 5 }
   sort:
     runs-on: ubuntu-latest
     timeout-minutes: 340
@@ -30,17 +17,17 @@ jobs:
           mkdir -p llama; (tar xzf ll.bin -C llama --strip-components=1 2>/dev/null || (unzip -qoj ll.bin -d llama)); chmod +x llama/*
           for b in $(python3 -c "import json;print(*json.loads(open('more.js').read().split('window.MORE=')[1].rstrip(';\n'))['b'])"); do gh release download library-1 -R ${{ github.repository }} -p $b.zip; done
           python3 get.py unsloth/Qwen3.6-35B-A3B-GGUF 'UD-IQ3|UD-Q2_K_XL'
-          export LD_LIBRARY_PATH=$PWD/llama; LIM=19000 python3 judge.py all m.gguf s${{ matrix.n }} ${{ matrix.n }}/17
+          export LD_LIBRARY_PATH=$PWD/llama; python3 second.py ${{ matrix.n }}/17
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'p-${{ matrix.n }}', path: 'out-*', retention-days: 5 }
   keep:
-    needs: [near, sort]
+    needs: [sort]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with: { pattern: p-*, merge-multiple: true, path: s }
       - run: |
-          cd s; echo ${{ github.sha }} > SHA; git init -q -b sort-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Sorted"
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b sort2-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Sorted"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
