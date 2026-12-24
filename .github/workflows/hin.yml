@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: a
-        run: echo "n=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('list.json')))))))")" >> $GITHUB_OUTPUT
+        run: echo "n=$(python3 -c "import json;print(open('todo.json').read().strip())")" >> $GITHUB_OUTPUT
   listen:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 100
     strategy: { fail-fast: false, max-parallel: 18, matrix: { n: "${{ fromJson(needs.plan.outputs.n) }}" } }
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
       - run: |
           sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper uroman sentence-transformers "transformers<5" numpy numba
           curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/HIN.zip
-          python3 whole.py out $(python3 -c "import json;print(*json.load(open('list.json'))[${{ matrix.n }}])") 2>&1 | tee out-${{ matrix.n }}.txt
+          python3 chk.py ${{ matrix.n }} 2>&1 | tee out-${{ matrix.n }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'hin-${{ matrix.n }}', path: "out*", retention-days: 3 }
@@ -37,5 +37,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: hin-*, merge-multiple: true, path: s }
       - run: |
-          cd s; echo ${{ github.sha }} > SHA; git init -q -b times-hindi-data; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Trial"
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b times-hindi-chk; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Trial"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
