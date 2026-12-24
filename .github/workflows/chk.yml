@@ -1,0 +1,28 @@
+name: Hindi check
+on: { push: { branches: [hindi-get] } }
+permissions: { contents: write }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { n: [0,1,2,3,4,5,6] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q faster-whisper requests; git clone -q --depth 1 -b hindi-data https://github.com/${{ github.repository }} d
+          python3 chk.py $(python3 -c "import json;print(*json.load(open('parts.json'))[${{ matrix.n }}])")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'chk-${{ matrix.n }}', path: out, retention-days: 3 }
+  keep:
+    needs: c
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: chk-*, merge-multiple: true, path: s }
+      - run: |
+          cd s; git init -q -b hindi-chk; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Check"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
