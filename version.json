@@ -1,14 +1,14 @@
 {
-  "code": 15,
-  "name": "1.7.3",
-  "sha256": "ca70a5a2008d7351086f899079af73491d7e1a1b84dfe17b42f35c3eb88093bc",
-  "size": 4113429,
+  "code": 17,
+  "name": "1.8",
+  "sha256": "1628f5b67533e7a982f0b0345fb20bb9030d8418958ce9bc265a4233151f37e0",
+  "size": 4158749,
   "file": "Suyantrita.apk",
   "notes": [
-    "Photographs of Śrīla Prabhupāda on the pastimes. One button at the top switches them off",
-    "Swipe down closes the lecture player and every page that comes up from below",
-    "Lectures: the text stays with the voice after a jump, and in the long ones too",
-    "Ask: the full list at once, and a tap on a passage opens it in the book",
-    "Search is quick even with thousands of results"
+    "A new player for kirtans: slider, sleep timer, history and your own playlists. It goes on from the same place",
+    "Paintings of Kṛṣṇa on the player, and pictures behind the quotations. You choose one when you share",
+    "98 Hindi lectures and talks, last in the lecture list, most of them with text to read along",
+    "Books show how much you have read, and the words are easier to see",
+    "Speed slider in the lecture player. Share the app from Settings"
   ]
 }
