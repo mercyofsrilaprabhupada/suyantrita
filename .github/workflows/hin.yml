@@ -23,9 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper uroman sentence-transformers "transformers<5" numpy
+          sudo apt-get install -y ffmpeg > /dev/null 2>&1; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper uroman sentence-transformers "transformers<5" numpy numba
           curl -sLO https://github.com/${{ github.repository }}/releases/download/library-1/HIN.zip
-          python3 hin.py out $(python3 -c "import json;print(*json.load(open('list.json'))[${{ matrix.n }}])") 2>&1 | tee out-${{ matrix.n }}.txt
+          python3 whole.py out $(python3 -c "import json;print(*json.load(open('list.json'))[${{ matrix.n }}])") 2>&1 | tee out-${{ matrix.n }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'hin-${{ matrix.n }}', path: "out*", retention-days: 3 }
