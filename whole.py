@@ -24,15 +24,15 @@ def walk(E,tok,star,sp,band):
         way[t]=s
         if t: j=s-off[t];s-=(ba[t,j//4]>>(2*(j%4)))&3
     return way
-def one(n):
-    t0=time.time();k,u=H.L[str(n)];x=H.sound(u[0]);E=H.emit(x);W=[w for l in H.lines(n) for w in l[1:].split()];S,_=H.sents(n);st={a for a,_ in S};tok=[H.STAR];own=[-1]
+def one(n,snd=None):
+    t0=time.time();k,u=H.L[str(n)];u=H.L[str(snd)][1] if snd else u;x=H.sound(u[0]);E=H.emit(x);W=[w for l in H.lines(n) for w in l[1:].split()];S,_=H.sents(n);st={a for a,_ in S};tok=[H.STAR];own=[-1]
     for i,w in enumerate(W):
         if i in st and i: tok.append(H.STAR);own.append(-1)
         for c in H.rom(w):
             if H.ID.get(c,0)>0: tok.append(H.ID[c]);own.append(i)
-    tok.append(H.STAR);own.append(-1);tok=np.array(tok);own=np.array(own);r={'n':len(W),'k':k,'d':round(len(x)/16000,1),'T':len(E),'L':len(tok),'emit':round(time.time()-t0)}
-    m=[(t,i) for t,i in json.load(open(f'heard/{n}.json')).get('m',[])] if os.path.exists(f'heard/{n}.json') else []
-    for sp in [float(v) for v in os.environ.get('STARS','-0.3,-0.6,-1.0').split(',')]:
+    tok.append(H.STAR);own.append(-1);tok=np.array(tok);own=np.array(own);r={'n':len(W),'k':k,'u':u[0],'d':round(len(x)/16000,1),'T':len(E),'L':len(tok),'emit':round(time.time()-t0)}
+    m=[(t,i) for t,i in json.load(open(f'heard/{n}.json')).get('m',[])] if os.path.exists(f'heard/{n}.json') and not snd else []
+    for sp in [float(v) for v in os.environ.get('STARS','-0.6').split(',')]:
         t1=time.time();way=walk(E.astype(np.float32),tok,H.STAR,sp,.5);F={}
         for t,s in enumerate(way):
             if s%2 and own[s//2]>=0:
@@ -44,7 +44,7 @@ def one(n):
 if __name__=='__main__':
     out=sys.argv[1];os.makedirs(out,exist_ok=True)
     for n in sys.argv[2:]:
-        try: r=one(int(n))
+        try: r=one(*[int(v) for v in n.split('x')])
         except Exception as e:
             import traceback;traceback.print_exc();r={'bad':repr(e)[:200]}
-        json.dump(r,open(f'{out}/{n}.json','w'),separators=(',',':'));print(n,{k:v for k,v in r.items() if k[0]!='F'},flush=True)
+        json.dump(r,open(f'{out}/{n}.json','w'),separators=(',',':'));print(n,{k:v for k,v in r.items() if k[0]!='F' and k!='u'},flush=True)
