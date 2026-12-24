@@ -1,14 +1,11 @@
 {
-  "code": 18,
-  "name": "1.9",
-  "sha256": "156ee10e36504c6d27e9fcbd983b93a30ed3b0a9e12b95a041148930a187e6e4",
-  "size": 4634150,
+  "code": 19,
+  "name": "1.9.1",
+  "sha256": "49ad1b4c4b462ab4ee0f11b6adc3a2345ba583c9207686d769da7f3f02ee1a31",
+  "size": 4638246,
   "file": "Suyantrita.apk",
   "notes": [
-    "Trips in the Library: holy places, temples, saints and their pastimes",
-    "Hindi lectures: the words are marked as they are spoken",
-    "His photograph on the waiting screens of other apps",
-    "Settings password: now covers the whole Lock page and closes at once",
-    "Search opens empty, with the keyboard ready"
+    "Lectures go on by themselves after a call or message",
+    "Opening quotation: hold it with a finger to read longer"
   ]
 }
