@@ -1,4 +1,6 @@
-Trips is now separate from the app: the texts come once at the first visit, and the app is smaller
-A round arrow in Trips looks for new places at once and shows them right away
-Download everything: all pictures of the holy places for a journey without internet
-24 quotations of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura
+Trips: the pastimes of a person or place stand in parts, in the order in which they happened
+Previous and Next below every pastime, and local stories are marked
+Śrīla Prabhupāda's life in ten parts, and groups such as the six Gosvāmīs
+Search understands spelling mistakes, and in the Library a list comes while you type
+In Trips you can also type names in Hindi letters
+369 more pastimes of Śrīla Prabhupāda from the biographies
