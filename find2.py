@@ -99,7 +99,7 @@ def chapter(b,c,z,ch,runs,out,late=lambda:False,start=0):
         out.flush(); i=max(nx,i+1)
     return None
 if __name__=='__main__':
-    k=int(sys.argv[1]); A=json.load(open('work.json'))[k]; lim=float(os.environ.get('LIM','19300')); serve('m.gguf'); t0=time.time(); o=open(f'out-f{k}.txt','w'); w=0; late=lambda:time.time()-t0>lim
+    k=int(sys.argv[1]); A=json.load(open('work.json'))[k]; lim=float(os.environ.get('LIM','20000')); serve('m.gguf'); t0=time.time(); o=open(f'out-f{k}.txt','w'); w=0; late=lambda:time.time()-t0>lim
     for x in A:
         b,c,m,runs=x[:4]; st=x[4] if len(x)>4 else 0
         if late(): o.write(f'#LEFT\t{b}\t{c}\t{st}\n'); continue
