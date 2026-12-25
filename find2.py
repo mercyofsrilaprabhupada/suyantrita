@@ -15,9 +15,10 @@ Find the pastime around the sentences marked with >.
 - from = the sentence with which this occasion begins, so that a reader who sees nothing else understands who it is, where or when, and what it is about. Do not begin with a sentence that hangs on something said before (He turned again, But this, Then they, Yes).
 - to = the sentence with which it is over: the answer is given, the talk or the happening has come to its end. Do not end with a question that is answered later, and do not take sentences that already begin something else.
 - Keep everything between. Between 35 and 450 words.
-- full = y if a reader who sees only these sentences understands the whole of it, and it has a beginning and an end and is worth reading. full = n if the beginning or the end is missing in this passage, or nothing really happens and nothing is taught.
-Answer in one line, for example: from=3 to=17 full=y'''
-GT='root ::= "from=" [0-9]+ " to=" [0-9]+ " full=" [yn]'
+- full = y if a reader who sees only these sentences understands the whole of it, and it has a beginning and an end. full = n if the beginning or the end is missing in this passage, a talk is cut off, or nothing really happens and nothing is taught.
+- good = a strict mark for a student who reads only this one passage today. 5: a clear and memorable happening with Śrīla Prabhupāda, or an answer of his that one keeps for life. 4: a good small happening or lesson, interesting by itself. 3: ordinary, a description, a journey, news about the movement, others in the middle. 2 or 1: dull or hard to understand alone.
+Answer in one line, for example: from=3 to=17 full=y good=3'''
+GT='root ::= "from=" [0-9]+ " to=" [0-9]+ " full=" [yn] " good=" [1-5]'
 SE=re.compile(r'(?<=[.!?…])(?<!\bMr\.)(?<!\bDr\.)(?<!\bMrs\.)(?<!\bSt\.)(?<!\b[A-Z]\.)[”"’\')\]]*\s+(?=[“"‘\'(\[]*[A-ZŚṚĀĪŪṬḌṆ0-9])')
 def sents(t):
     o=[];a=0
@@ -43,14 +44,14 @@ def trim(title,P,a,e):
     if e+1<len(P) and P[e+1][0] is not None: put(e+1,'start')
     u=f'BOOK: {title}\n'; last=-1
     for n,(i,w,k,x,ins) in enumerate(S): u+=('\n' if i!=last else '')+(f'({P[i][2]}) ' if i!=last and P[i][2] else '')+('>' if ins else ' ')+f'[{n+1}] {x}\n'; last=i
-    r=post('/v1/chat/completions',{'messages':[{'role':'system','content':TR},{'role':'user','content':u}],'temperature':0,'max_tokens':24,'grammar':GT,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]['message']['content']
-    m=re.match(r'from=(\d+) to=(\d+) full=([yn])',r)
-    if not m or m[3]=='n': return None
+    r=post('/v1/chat/completions',{'messages':[{'role':'system','content':TR},{'role':'user','content':u}],'temperature':0,'max_tokens':30,'grammar':GT,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]['message']['content']
+    m=re.match(r'from=(\d+) to=(\d+) full=([yn]) good=(\d)',r)
+    if not m or m[3]=='n' or m[4]<'4': return None
     f,t=int(m[1])-1,int(m[2])-1
     if not(0<=f<=t<len(S)): return None
     A,B=S[f],S[t]; by={}
     for q in S[f:t+1]: by.setdefault(q[0],[]).append(q[3])
-    return P[A[0]][0],A[1],P[B[0]][0],B[1]+B[2],'\n'.join(' '.join(v) for v in by.values())
+    return P[A[0]][0],A[1],P[B[0]][0],B[1]+B[2],m[4],'\n'.join(' '.join(v) for v in by.values())
 def ask(title,ch,P):
     n=len(P); u=f'BOOK: {title}\nCHAPTER: {ch}\n'+'\n'.join((f'({k}) ' if k else '')+(t if l is None else f'[{i+1}] {t}') for i,(l,t,k) in enumerate(P))
     r=post('/v1/chat/completions',{'messages':[{'role':'system','content':SYS},{'role':'user','content':u}],'temperature':0,'max_tokens':260,'grammar':GR,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]['message']['content']; o=[];last=-1
@@ -92,9 +93,9 @@ def chapter(b,c,z,ch,runs,out,late=lambda:False,start=0):
             if W(' '.join(P[k][1] for k in range(i+a,i+e+1)))<35: continue
             q=trim(T0,P,i+a,i+e)
             if not q: continue
-            f,fw,g,gw,x=q; w=W(x)
+            f,fw,g,gw,gd,x=q; w=W(x)
             if (f,fw)<end or w<30 or w>520: continue
-            out.write(f'{b}\t{c}\t{f}\t{fw}\t{g}\t{gw}\t{w}\t{judge.ask(T0,x)}\n'); end=(g,gw)
+            out.write(f'{b}\t{c}\t{f}\t{fw}\t{g}\t{gw}\t{w}\t{judge.ask(T0,x)} good={gd}\n'); end=(g,gw)
         out.flush(); i=max(nx,i+1)
     return None
 if __name__=='__main__':
