@@ -1,0 +1,154 @@
+MIS	14	2	0	3	89	164	kind=C qualities=T,D feelings=b good=4
+MIS	14	7	34	8	11	81	kind=A qualities=W feelings=i good=4
+MIS	14	20	0	22	46	193	kind=A qualities=K,L feelings=f good=5
+MIS	14	50	0	58	4	454	kind=A qualities=J,R feelings=f good=5
+MIS	14	59	0	60	83	159	kind=A qualities=Y,C feelings=f good=4
+MIS	14	64	0	64	107	107	kind=A qualities=L,R feelings=h good=4
+MIS	14	66	0	70	83	359	kind=B qualities=U,R feelings=f good=4
+MIS	14	106	39	110	65	281	kind=B qualities=L,V feelings=f good=5
+MIS	14	111	0	114	55	297	kind=C qualities=J,O,Y feelings=e,k good=4
+MIS	14	115	0	120	49	364	kind=A qualities=A,B feelings=d good=4
+MIS	14	122	0	128	74	509	kind=C qualities=- feelings=b good=4
+#DONE	MIS	14
+SOS	4	31	0	33	103	207	kind=C qualities=X feelings=b good=5
+SOS	4	64	0	69	49	385	kind=A qualities=C,L feelings=f good=5
+SOS	4	107	0	109	65	130	kind=A qualities=B,D,T feelings=g good=5
+SOS	4	113	0	114	127	215	kind=C qualities=J,O,P feelings=e good=5
+SOS	4	119	0	124	58	202	kind=A qualities=W,X feelings=i good=5
+SOS	4	131	0	134	80	235	kind=A qualities=W,T feelings=b good=5
+SOS	4	137	0	139	95	262	kind=C qualities=- feelings=b good=5
+#DONE	SOS	4
+WSP	13	41	0	43	87	263	kind=B qualities=Y,O feelings=f good=5
+WSP	13	60	0	60	90	90	kind=A qualities=T,W feelings=g good=4
+WSP	13	88	0	89	82	115	kind=A qualities=T,G,L feelings=f good=5
+#DONE	WSP	13
+WSP	14	21	0	25	45	389	kind=A qualities=J,O feelings=a,k good=4
+#DONE	WSP	14
+YCLB	7	3	0	5	82	250	kind=B qualities=V,S,W feelings=b good=4
+YCLB	7	41	0	42	43	132	kind=C qualities=- feelings=- good=4
+YCLB	7	59	0	65	101	471	kind=C qualities=- feelings=f good=4
+YCLB	7	66	0	70	82	386	kind=C qualities=J,R feelings=f good=4
+YCLB	7	74	0	75	90	181	kind=C qualities=- feelings=- good=4
+YCLB	7	93	0	94	78	158	kind=C qualities=- feelings=- good=4
+#DONE	YCLB	7
+OOM	4	1	96	4	93	267	kind=C qualities=- feelings=- good=4
+OOM	4	12	0	14	46	210	kind=C qualities=- feelings=- good=4
+#DONE	OOM	4
+SPIC	10	2	40	4	44	133	kind=C qualities=- feelings=b good=5
+SPIC	10	8	0	10	14	82	kind=A qualities=O,R feelings=- good=4
+SPIC	10	15	0	16	98	180	kind=C qualities=- feelings=- good=4
+SPIC	10	48	26	51	85	240	kind=C qualities=- feelings=- good=5
+SPIC	10	55	0	56	51	140	kind=B qualities=L,V feelings=f good=5
+SPIC	10	68	58	71	39	257	kind=A qualities=K,U feelings=c good=4
+#DONE	SPIC	10
+RHI	23	8	0	10	83	165	kind=A qualities=G,B feelings=i good=4
+RHI	23	12	0	15	21	184	kind=C qualities=- feelings=- good=4
+RHI	23	16	0	19	28	178	kind=B qualities=W feelings=i good=4
+RHI	23	52	0	57	29	331	kind=C qualities=- feelings=- good=4
+RHI	23	70	0	71	88	145	kind=A qualities=K,W feelings=i good=5
+RHI	23	102	0	109	93	254	kind=C qualities=- feelings=- good=4
+#DONE	RHI	23
+TD5	20	35	0	39	106	333	kind=A qualities=U,R feelings=- good=4
+TD5	20	47	0	50	108	392	kind=B qualities=C,U,J feelings=f good=4
+TD5	20	83	0	84	30	44	kind=A qualities=S feelings=- good=4
+#DONE	TD5	20
+SOS	32	52	0	55	59	226	kind=C qualities=- feelings=- good=5
+SOS	32	56	0	59	113	331	kind=C qualities=J,L feelings=k good=5
+#DONE	SOS	32
+MYM	4	13	0	14	84	171	kind=C qualities=- feelings=- good=5
+MYM	4	60	44	64	59	224	kind=B qualities=J,O,U feelings=e good=5
+MYM	4	67	0	68	26	110	kind=A qualities=H,R feelings=- good=4
+MYM	4	80	0	84	60	298	kind=B qualities=O,P,J feelings=a,b good=4
+#DONE	MYM	4
+MIR	28	131	0	143	32	205	kind=A qualities=C,L feelings=f good=4
+MIR	28	212	0	218	84	174	kind=A qualities=B,W feelings=i good=4
+MIR	28	260	0	266	79	348	kind=B qualities=O,J feelings=a good=4
+#DONE	MIR	28
+MIR	29	25	0	31	80	171	kind=B qualities=C,Y feelings=f good=4
+MIR	29	116	0	122	35	166	kind=B qualities=J,W feelings=a,k good=4
+#DONE	MIR	29
+HLF	8	14	59	17	48	374	kind=B qualities=O,V feelings=a,f good=5
+#DONE	HLF	8
+HLF	11	22	0	24	39	213	kind=B qualities=O,L feelings=e good=5
+#DONE	HLF	11
+TKG	175	7	73	10	59	220	kind=A qualities=J,Y feelings=k good=4
+TKG	175	16	20	17	81	144	kind=A qualities=L,M feelings=- good=5
+#DONE	TKG	175
+TKG	208	1	19	3	62	172	kind=A qualities=O,V feelings=e good=4
+#DONE	TKG	208
+MED	218	2	0	5	24	222	kind=B qualities=T,L feelings=b good=5
+MED	218	12	0	13	77	111	kind=C qualities=T feelings=j good=4
+#DONE	MED	218
+MED	114	10	0	13	33	149	kind=B qualities=C,U feelings=f good=4
+MED	114	16	0	19	95	231	kind=B qualities=C,U feelings=f good=5
+#DONE	MED	114
+#DONE	MED	412
+#DONE	MED	108
+#DONE	MED	307
+#DONE	MED	377
+#DONE	PAC	11
+PAC	14	10	0	11	71	165	kind=C qualities=- feelings=- good=4
+PAC	14	12	0	15	35	266	kind=C qualities=- feelings=- good=4
+#DONE	PAC	14
+#DONE	MED	298
+#DONE	MED	379
+CON2	39	3	0	6	83	293	kind=A qualities=J,V feelings=k good=4
+#DONE	CON2	39
+TKG	211	2	0	4	76	253	kind=B qualities=O,L feelings=- good=4
+TKG	211	7	0	7	149	149	kind=C qualities=- feelings=- good=5
+TKG	211	10	0	11	84	121	kind=C qualities=- feelings=- good=4
+#DONE	TKG	211
+MAL	7	3	0	3	47	47	kind=A qualities=L,T feelings=- good=4
+#DONE	MAL	7
+#DONE	MED	401
+#DONE	MED	323
+#DONE	MED	376
+MED	265	2	0	2	103	103	kind=A qualities=L,C feelings=f good=4
+MED	265	3	0	3	116	116	kind=C qualities=- feelings=- good=4
+MED	265	7	0	7	151	151	kind=A qualities=J,C feelings=a,f good=4
+#DONE	MED	265
+#DONE	MED	351
+#DONE	MED	386
+#DONE	MED	45
+#DONE	MED	383
+MED	168	1	0	2	68	151	kind=B qualities=O,Y,I feelings=e good=4
+#DONE	MED	168
+#DONE	MED	248
+UVA	90	3	0	8	6	120	kind=A qualities=W,S feelings=b good=4
+#DONE	UVA	90
+#DONE	MAL	5
+#DONE	MED	194
+MED	113	4	0	5	26	114	kind=A qualities=B,W feelings=d good=4
+#DONE	MED	113
+#DONE	MED	40
+#DONE	MED	111
+CON2	23	10	45	13	114	282	kind=C qualities=- feelings=- good=4
+#DONE	CON2	23
+STO	2	3	68	4	131	156	kind=B qualities=L,R feelings=f good=5
+#DONE	STO	2
+UVA	66	3	85	8	58	119	kind=A qualities=Y,X feelings=i good=4
+#DONE	UVA	66
+UVA	79	5	18	7	89	264	kind=B qualities=O,R feelings=- good=5
+#DONE	UVA	79
+TKG	210	5	0	6	47	125	kind=B qualities=J,O feelings=- good=4
+#DONE	TKG	210
+MED	63	1	0	3	76	242	kind=B qualities=O,P feelings=e good=4
+#DONE	MED	63
+#DONE	JSP	31
+#DONE	MED	305
+#DONE	MYM	24
+#DONE	MED	213
+UVA	30	1	70	3	27	112	kind=B qualities=O,T,Y feelings=k good=4
+#DONE	UVA	30
+MGM	118	1	0	2	100	168	kind=B qualities=G,O feelings=e good=4
+#DONE	MGM	118
+#DONE	UVA	76
+#DONE	JSP	35
+#DONE	TKG	28
+MGM	224	3	0	5	53	116	kind=B qualities=Y,J feelings=f good=4
+#DONE	MGM	224
+#DONE	MGM	286
+MGM	306	1	0	1	76	76	kind=B qualities=J,S feelings=k good=4
+#DONE	MGM	306
+UVA	14	1	0	1	60	60	kind=A qualities=L,T feelings=f good=4
+#DONE	UVA	14
