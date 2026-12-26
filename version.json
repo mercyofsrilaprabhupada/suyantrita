@@ -1,15 +1,14 @@
 {
-  "code": 23,
-  "name": "1.13",
-  "sha256": "a3000053bb17a557070555b11f57cae4a5094142fa1f015b9565f5e4ca336115",
-  "size": 5240309,
+  "code": 24,
+  "name": "1.14",
+  "sha256": "00d9d590c6145623626cb107bf7309dee2e27198f48b4c8aea3efac0f86e0996",
+  "size": 5289727,
   "file": "Suyantrita.apk",
   "notes": [
-    "Śrīla Prabhupāda's lectures and the kirtans now start much faster",
-    "When a lecture ends, the next one of the series goes on by itself. You can switch this off in the player",
-    "Pause, Next and the other buttons are now in the notifications and on the lock screen",
-    "A new photograph of Śrīla Prabhupāda with each lecture, and paintings on the festival days",
-    "The app now needs less battery when app limits or the phone lock are on",
-    "Under a verse you can now open all that Śrīla Prabhupāda said on it"
+    "Mark a moment in a lecture with one tap, also on the lock screen. You find it in your notes",
+    "New ways to learn a verse: first letters, missing words, words in order, your own voice",
+    "What you highlighted weeks ago comes back on the Today page",
+    "Ask now has 116 topics from A to Z",
+    "Sharing a lecture takes only a few seconds"
   ]
 }
