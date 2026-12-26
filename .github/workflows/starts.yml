@@ -1,5 +1,5 @@
 name: Starts
-# cuts the first five seconds of the recordings. Phones never look here.
+# cuts the first seven seconds of the recordings. Phones never look here.
 on:
   push:
     branches: [starts]

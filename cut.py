@@ -1,7 +1,7 @@
-# the first 5 seconds of every recording, byte for byte as they are in the original file, without the picture in front. Six packs.
+# the first 7 seconds of every recording, byte for byte as they are in the original file, without the picture in front. Eight packs.
 import json,zipfile,hashlib,concurrent.futures as F
 from probe import url,get,head,L
-P={x['k']:x for x in json.load(open('probe.json'))};SEC=5;N=6
+P={x['k']:x for x in json.load(open('probe.json'))};SEC=7;N=8
 num=lambda k:int(k[3:]) if k[:3]=='LEC' else 5000+int(k[4:]) if k[:4]=='CONV' else 8000+int(k[3:])
 def one(p):
     k,v=p;x=P[k];a=x['f0'];n=x['h'][1]*125*SEC;d,z,et=get(url(v),a,a+n-1);bad=''
