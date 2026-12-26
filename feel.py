@@ -49,6 +49,13 @@ G2='root ::= "thinks: " [^\\n]{10,120} "\\nmark=" [1-5]'
 def post(path,d,port=8080):
     r=urllib.request.Request(f'http://127.0.0.1:{port}{path}',json.dumps(d).encode(),{'Content-Type':'application/json'}); return json.load(urllib.request.urlopen(r,timeout=900))
 def say(s,u,g,n): return post('/v1/chat/completions',{'messages':[{'role':'system','content':s},{'role':'user','content':u}],'temperature':0,'max_tokens':n,'grammar':g,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]['message']['content']
+def mark(s,u,g,n):
+    """The mark and, for the order, how sure it is: the middle of all marks weighed by their chance."""
+    c=post('/v1/chat/completions',{'messages':[{'role':'system','content':s},{'role':'user','content':u}],'temperature':0,'max_tokens':n,'grammar':g,'cache_prompt':True,'logprobs':True,'top_logprobs':10,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]; a=c['message']['content']; w=0.0
+    try:
+        t=[x for x in c['logprobs']['content'] if x['token'].strip() in '12345' and x['token'].strip()][-1]; import math; p={x['token'].strip():math.exp(x['logprob']) for x in t['top_logprobs'] if x['token'].strip() in ('1','2','3','4','5')}; w=sum(int(k)*v for k,v in p.items())/sum(p.values())
+    except Exception: pass
+    return a[-1],w
 def serve(model):
     p=subprocess.Popen(['./llama/llama-server','-m',model,'-c','12288','-t','4','--port','8080','--jinja','-np','1','-fa','on','--reasoning-budget','0'],stdout=open('srv.log','w'),stderr=subprocess.STDOUT)
     for _ in range(300):
@@ -81,7 +88,7 @@ if __name__=='__main__':
             a=say(SYS,u,GR,110); m=re.search(r'\nbest: (..) (..) (..)\nbegin=(.) end=(.)',a); bs=dict((x[0],x[1]) for x in m.groups()[2::-1]); old=r[7] if len(r)>7 else ''
             out.write(f'{b}\t{o}\t{"".join(m.groups()[:3])}\t{m[4]}{m[5]}\n')
             for k in dict.fromkeys([k for k,v in bs.items() if v>='3']+list(old)):
-                a2=say(S2(k),u,G2,80); out.write(f'={b}\t{o}\t{k}\t{bs.get(k,"-")}\t{a2[-1]}\n')
+                a2,w2=mark(S2(k),u,G2,80); out.write(f'={b}\t{o}\t{k}\t{bs.get(k,"-")}\t{a2}\t{w2:.3f}\n')
         except Exception as x: out.write(f'!{b}\t{o}\t{str(x)[:80]}\n')
         out.flush()
         if d%20==0: print(d,round(time.time()-t0),flush=True)
