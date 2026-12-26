@@ -1,0 +1,11 @@
+3223 cut 0 bad []
+s/ST0.zip 14038878 {'z': 14038878, 'h': '5935ba43052f3f491473718d980026d3081e4c3da96fb263666935079e3d5602', 'from': 'LEC1', 'to': 'LEC331'}
+s/ST1.zip 13569092 {'z': 13569092, 'h': '90d00b50f25cc9f01a4770ca28dbac84ff2a597f91a00224f624026ab8a56358', 'from': 'LEC332', 'to': 'LEC657'}
+s/ST2.zip 11979092 {'z': 11979092, 'h': '9dd49eca06d90ddf0cab44eae36b1564eff0d1f33e844e153e8bdabc2a3a9cd4', 'from': 'LEC658', 'to': 'LEC982'}
+s/ST3.zip 12839704 {'z': 12839704, 'h': '74e699c236bc86210039b78eab1fc0303fc4b642c9e68f6371615500d600fedc', 'from': 'LEC983', 'to': 'LEC1305'}
+s/ST4.zip 14649738 {'z': 14649738, 'h': '60944818933bf4d7c9a626be12bfba5692a1d98710a8d9f2e1f6d324520819eb', 'from': 'LEC1306', 'to': 'LEC1639'}
+s/ST5.zip 15989738 {'z': 15989738, 'h': '3aa8dc9fb0fcc3d447f6eadf49fbf25eb1adcd0f1c25733b940a755e3ddfab20', 'from': 'LEC1640', 'to': 'CONV104'}
+s/ST6.zip 11819738 {'z': 11819738, 'h': '57117864beb6bca4cd6909ac0442847595f2e123ee50678056f788471a7f0261', 'from': 'CONV105', 'to': 'CONV435'}
+s/ST7.zip 11989738 {'z': 11989738, 'h': '4ed5b81fb5abf81ce89fc9d2ecb795ee4a6c0de1e58bfadd783c2f83febc9408', 'from': 'CONV436', 'to': 'CONV761'}
+s/ST8.zip 11809738 {'z': 11809738, 'h': '2aa0ee061655b71f07a5fb4d895defb491ccdaafd0446bbf1e69d010aead295b', 'from': 'CONV762', 'to': 'CONV1087'}
+s/ST9.zip 10759094 {'z': 10759094, 'h': 'c917c7e769aa2e7fd412175f51f86e0ab300175c6a976f209a268926a59a8e02', 'from': 'CONV1088', 'to': 'HIN97'}
