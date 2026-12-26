@@ -1,15 +1,15 @@
 {
-  "code": 22,
-  "name": "1.12",
-  "sha256": "e17919546fb4c95897240e0b23214c7d02b3f59cf15e662dd454d1bc7b73935d",
-  "size": 4359784,
+  "code": 23,
+  "name": "1.13",
+  "sha256": "a3000053bb17a557070555b11f57cae4a5094142fa1f015b9565f5e4ca336115",
+  "size": 5240309,
   "file": "Suyantrita.apk",
   "notes": [
-    "Trips: the pastimes of a person or place stand in parts, in the order in which they happened",
-    "Previous and Next below every pastime, and local stories are marked",
-    "Śrīla Prabhupāda's life in ten parts, and groups such as the six Gosvāmīs",
-    "Search understands spelling mistakes, and in the Library a list comes while you type",
-    "In Trips you can also type names in Hindi letters",
-    "369 more pastimes of Śrīla Prabhupāda from the biographies"
+    "Śrīla Prabhupāda's lectures and the kirtans now start much faster",
+    "When a lecture ends, the next one of the series goes on by itself. You can switch this off in the player",
+    "Pause, Next and the other buttons are now in the notifications and on the lock screen",
+    "A new photograph of Śrīla Prabhupāda with each lecture, and paintings on the festival days",
+    "The app now needs less battery when app limits or the phone lock are on",
+    "Under a verse you can now open all that Śrīla Prabhupāda said on it"
   ]
 }
