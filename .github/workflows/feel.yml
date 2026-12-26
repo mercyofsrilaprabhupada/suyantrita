@@ -1,0 +1,41 @@
+name: Feelings
+on:
+  push:
+    branches: [feel]
+permissions:
+  contents: write
+concurrency: { group: feel, cancel-in-progress: true }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { n: '${{ steps.a.outputs.n }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "n=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('work.json')))))))")" >> $GITHUB_OUTPUT
+  feel:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 19, matrix: { n: '${{ fromJson(needs.list.outputs.n) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export GH_TOKEN=${{ github.token }}; for t in $(gh release list -R ggml-org/llama.cpp -L 12 --json tagName -q '.[].tagName'); do gh release download $t -R ggml-org/llama.cpp -p '*bin-ubuntu-x64*' -O ll.bin && break; done
+          mkdir -p llama; (tar xzf ll.bin -C llama --strip-components=1 2>/dev/null || (unzip -qoj ll.bin -d llama)); chmod +x llama/*
+          for b in $(python3 -c "import json;print(*{a[0] for a in json.load(open('work.json'))[${{ matrix.n }}]})"); do gh release download library-1 -R ${{ github.repository }} -p $b.zip; done
+          python3 get.py unsloth/Qwen3.6-35B-A3B-GGUF 'UD-IQ3|UD-Q2_K_XL'
+          export LD_LIBRARY_PATH=$PWD/llama; python3 feel.py 1 ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'f-${{ matrix.n }}', path: 'out-*', retention-days: 5 }
+  keep:
+    needs: feel
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, merge-multiple: true, path: s }
+      - run: |
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b feel-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Marks"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
