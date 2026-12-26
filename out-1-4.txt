@@ -1,0 +1,50 @@
+SPL	531	e5h4f2	yy
+=SPL	531	h	4	2
+=SPL	531	e	5	3
+=SPL	531	a	-	5
+SPL	893	b5k3j2	yy
+=SPL	893	k	3	2
+=SPL	893	b	5	2
+=SPL	893	l	-	5
+SPL	1173	b5j4k2	yy
+=SPL	1173	j	4	1
+=SPL	1173	b	5	1
+=SPL	1173	c	-	1
+SPL	1648	c5b2a2	yn
+=SPL	1648	c	5	3
+MEM	782	d5b4c2	ny
+=MEM	782	b	4	5
+=MEM	782	d	5	5
+SPL	458	e5k4a3	yy
+=SPL	458	a	3	2
+=SPL	458	k	4	2
+=SPL	458	e	5	5
+GER	25	k5e4h2	nn
+=GER	25	e	4	1
+=GER	25	k	5	2
+=GER	25	f	-	1
+MEM	377	d4g3c2	yy
+=MEM	377	g	3	1
+=MEM	377	d	4	1
+MEM	230	d4a3g2	nn
+=MEM	230	a	3	1
+=MEM	230	d	4	1
+=MEM	230	g	2	1
+MEM	974	h5d3a2	ny
+=MEM	974	d	3	1
+=MEM	974	h	5	1
+TD3	579	i5b2k1	nn
+=TD3	579	i	5	2
+NEC	61	k5j4b3	yy
+=NEC	61	b	3	2
+=NEC	61	j	4	3
+=NEC	61	k	5	2
+NEC	136	k5j4a1	yy
+=NEC	136	j	4	2
+=NEC	136	k	5	2
+SPL	1232	k4f3j2	yy
+=SPL	1232	f	3	1
+=SPL	1232	k	4	2
+RAD	9	l5b3k2	yy
+=RAD	9	b	3	1
+=RAD	9	l	5	5

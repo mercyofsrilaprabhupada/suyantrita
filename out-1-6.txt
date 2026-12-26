@@ -1,0 +1,49 @@
+MSP	204	a5k4b3	yn
+=MSP	204	b	3	5
+=MSP	204	k	4	4
+=MSP	204	a	5	2
+SPIC	49	i4b3k2	nn
+=SPIC	49	b	3	1
+=SPIC	49	i	4	1
+SPL	1369	c5b4a2	ny
+=SPL	1369	b	4	5
+=SPL	1369	c	5	3
+FOL	475	d5i4b3	ny
+=FOL	475	b	3	5
+=FOL	475	i	4	2
+=FOL	475	d	5	5
+SPIC	46	d5b3a2	ny
+=SPIC	46	b	3	1
+=SPIC	46	d	5	3
+TD3	515	e4k4a2	ny
+=TD3	515	k	4	1
+=TD3	515	e	4	2
+SPL	1171	k5a4b2	yy
+=SPL	1171	a	4	1
+=SPL	1171	k	5	2
+=SPL	1171	f	-	1
+TD1	335	d4g3a2	ny
+=TD1	335	g	3	1
+=TD1	335	d	4	1
+TD3	568	h5k4e2	ny
+=TD3	568	k	4	1
+=TD3	568	h	5	1
+BHE	51	h5b4i3	yy
+=BHE	51	i	3	5
+=BHE	51	b	4	1
+=BHE	51	h	5	2
+SPL	1190	i5h2c1	nn
+=SPL	1190	i	5	3
+MEM	553	j5k4a3	yy
+=MEM	553	a	3	1
+=MEM	553	k	4	2
+=MEM	553	j	5	5
+SPL	1714	k5b4c2	nn
+=SPL	1714	b	4	2
+=SPL	1714	k	5	1
+SPL	1030	k5a4c2	ny
+=SPL	1030	a	4	1
+=SPL	1030	k	5	1
+MEM	233	l5c3b2	ny
+=MEM	233	c	3	1
+=MEM	233	l	5	5
