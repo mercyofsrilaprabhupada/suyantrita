@@ -1,0 +1,26 @@
+name: Starts
+# fetches the free player library of Google (Apache licence) and looks at the beginnings of the recordings. Phones never look here.
+on:
+  push:
+    branches: [starts]
+permissions:
+  contents: write
+concurrency: { group: starts, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p s/libs; G=https://dl.google.com/dl/android/maven2; M=https://repo1.maven.org/maven2
+          g(){ curl -sfLo "s/libs/$2" "$1" || echo "missing $1" | tee -a s/missing.txt; }
+          for a in common container database datasource decoder extractor exoplayer; do g $G/androidx/media3/media3-$a/1.11.2/media3-$a-1.11.2.aar media3-$a.aar; done
+          g $M/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar guava.jar; g $M/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar failureaccess.jar
+          g $G/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar annotation.jar; g $G/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1.aar annotation-experimental.aar; g $G/androidx/exifinterface/exifinterface/1.4.1/exifinterface-1.4.1.aar exifinterface.aar
+          g $G/com/android/tools/r8/8.9.35/r8-8.9.35.jar r8.jar
+          ls -l s/libs; ls $ANDROID_HOME/build-tools $ANDROID_HOME/platforms > s/sdk.txt; for d in $ANDROID_HOME/build-tools/*; do echo $d $(unzip -l $d/lib/d8.jar | grep -c "tools/r8/R8.class") >> s/sdk.txt; done
+          python3 probe.py | tee s/log.txt
+      - run: |
+          cd s; echo ${{ github.sha }} > SHA; git init -q -b starts-out; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Looked at"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
