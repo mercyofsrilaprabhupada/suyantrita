@@ -13,13 +13,13 @@ F={'a':('I feel demotivated','Someone has failed, lost courage or stands before 
 'k':('I want to serve','He shows or explains how to serve, cook, clean, preach, give books or offer something with love, or a small service is accepted with joy, so that the reader wants to do something too. NOT: business, management, plans, prices, travel news.'),
 'l':('Extraordinary','Something that nobody can explain: he knows what nobody told him, a dream with a command, a prophecy that came true, a wonderful protection or healing. NOT: great success, big crowds, skill or wisdom.')}
 K=list(F)
-SYS='''You check passages from biographies and memories of Śrīla Prabhupāda (also called Swamiji, the Swami, Abhay, A. C. Bhaktivedanta Swami), a saintly teacher. In an app a student taps how he feels, and one passage is shown to him alone, without anything before or after it. Say for each of the 12 feelings how well this passage fits, with a mark:
+SYS='''You check passages from biographies and memories of Śrīla Prabhupāda (also called Swamiji, the Swami, Abhay, A. C. Bhaktivedanta Swami), a saintly teacher. In an app a student taps how he feels, and one passage is shown to him alone, without anything before or after it. Find the three feelings that fit this passage best, and say how well each of them fits, with a mark:
 5 = exactly this. The feeling or its remedy is the centre of the passage, and the student will feel that it was chosen for him.
 4 = it fits well and clearly helps.
 3 = it touches this only a little or beside something else.
 2 = one has to search for a connection.
 1 = no connection.
-Be strict. Most passages get 1 or 2 for nearly every feeling. Many passages fit no feeling at all: then no mark is higher than 3. A 4 or 5 for more than two feelings is rare. Judge only what really stands in the passage, not what one could think about it.
+Always name three different feelings, the best first, even if they fit only a little. Judge what really stands in the passage.
 
 THE FEELINGS
 '''+'\n'.join(f'{k} {n}: {d}' for k,(n,d) in F.items())+'''
@@ -28,14 +28,14 @@ Then look at the borders of the passage, because it is shown alone:
 begin = y if a reader who sees nothing else understands from the first lines who it is and what it is about; n if it starts in the middle of a scene or a talk (He turned again, But this, Then they), or with the end of another story.
 end = y if the happening or talk has come to its end; n if it stops before the answer, before what happened, or if the last lines already begin another story.
 
-Answer in exactly this form. In "about" say in at most 25 words what happens and what a student gets from it:
+Answer in exactly this form. In "about" say in at most 20 words what happens and what a student gets from it. In "best" stand three letters with their marks:
 about: ...
-a1 b1 c1 d1 e1 f1 g1 h1 i1 j1 k1 l1
+best: a5 b3 c2
 begin=y end=y'''
-GR='root ::= "about: " [^\\n]{10,220} "\\n" '+' " " '.join(f'"{k}" [1-5]' for k in K)+' "\\nbegin=" [yn] " end=" [yn]'
+GR='root ::= "about: " [^\\n]{10,170} "\\nbest: " m " " m " " m "\\nbegin=" [yn] " end=" [yn]\nm ::= [a-l] [1-5]'
 def S2(k): return f'''In an app a student taps how he feels, and one passage about Śrīla Prabhupāda (also called Swamiji, the Swami, Abhay) is shown to him alone. You are the last strict check before it goes to thousands of students. The student tapped: "{F[k][0]}".
 What belongs there: {F[k][1]}
-Read the passage as this student. First say in at most 25 words what he would think when he reads it. Then give a mark:
+Read the passage as this student. First say in at most 15 words what he would think when he reads it. Then give a mark:
 5 = it goes to the heart of this feeling, one of the best that could be shown
 4 = it clearly fits, he understands why he got it
 3 = partly, he has to think why he got it
@@ -45,7 +45,7 @@ If you hesitate between two marks, take the lower one.
 Answer in exactly this form:
 thinks: ...
 mark=1'''
-G2='root ::= "thinks: " [^\\n]{10,220} "\\nmark=" [1-5]'
+G2='root ::= "thinks: " [^\\n]{10,120} "\\nmark=" [1-5]'
 def post(path,d,port=8080):
     r=urllib.request.Request(f'http://127.0.0.1:{port}{path}',json.dumps(d).encode(),{'Content-Type':'application/json'}); return json.load(urllib.request.urlopen(r,timeout=900))
 def say(s,u,g,n): return post('/v1/chat/completions',{'messages':[{'role':'system','content':s},{'role':'user','content':u}],'temperature':0,'max_tokens':n,'grammar':g,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False}})['choices'][0]['message']['content']
@@ -78,11 +78,10 @@ if __name__=='__main__':
         if time.time()-t0>lim: out.write('#LEFT '+json.dumps(r)+'\n'); continue
         b,o,c,l,n,s,e=r[:7]; w,t=text(b,c,l,n,s,e); u=user(b,w,t); d+=1
         try:
-            if step=='1':
-                a=say(SYS,u,GR,190); m=re.search(r'\n((?:[a-l][1-5] ?)+)\nbegin=(.) end=(.)',a); mk=re.sub('[^1-5]','',m[1]); out.write(f'{b}\t{o}\t{mk}\t{m[2]}{m[3]}\n')
-                if step=='1' and m:
-                    for k,v in zip(K,mk):
-                        if v>='4': a2=say(S2(k),u,G2,130); out.write(f'={b}\t{o}\t{k}\t{v}\t{a2[-1]}\n')
+            a=say(SYS,u,GR,110); m=re.search(r'\nbest: (..) (..) (..)\nbegin=(.) end=(.)',a); bs=dict((x[0],x[1]) for x in m.groups()[2::-1]); old=r[7] if len(r)>7 else ''
+            out.write(f'{b}\t{o}\t{"".join(m.groups()[:3])}\t{m[4]}{m[5]}\n')
+            for k in dict.fromkeys([k for k,v in bs.items() if v>='3']+list(old)):
+                a2=say(S2(k),u,G2,80); out.write(f'={b}\t{o}\t{k}\t{bs.get(k,"-")}\t{a2[-1]}\n')
         except Exception as x: out.write(f'!{b}\t{o}\t{str(x)[:80]}\n')
         out.flush()
         if d%20==0: print(d,round(time.time()-t0),flush=True)
