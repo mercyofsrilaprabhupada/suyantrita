@@ -36,5 +36,6 @@ def one(p):
         o['rates']=sorted(rs);o['pads']=pads;o['n']=n;o['end']=get(u,z-128,z-1)[0][:3]==b'TAG'
     except Exception as e: o['bad']=repr(e)[:200]
     return o
-with F.ThreadPoolExecutor(32) as X: r=list(X.map(one,L))
-json.dump(r,open('s/probe.json','w'));print(len(r),'looked at',sum('bad' in x for x in r),'bad')
+if __name__=='__main__':
+    with F.ThreadPoolExecutor(32) as X: r=list(X.map(one,L))
+    json.dump(r,open('s/probe.json','w'));print(len(r),'looked at',sum('bad' in x for x in r),'bad')
