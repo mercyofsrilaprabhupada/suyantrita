@@ -1,14 +1,14 @@
 {
-  "code": 24,
-  "name": "1.14",
-  "sha256": "00d9d590c6145623626cb107bf7309dee2e27198f48b4c8aea3efac0f86e0996",
-  "size": 5289727,
+  "code": 25,
+  "name": "1.15",
+  "sha256": "e82ba480331ebb25ae24def004896e36f7c587f117ca719d3b2a51cb77e771b9",
+  "size": 5294094,
   "file": "Suyantrita.apk",
   "notes": [
-    "Mark a moment in a lecture with one tap, also on the lock screen. You find it in your notes",
-    "New ways to learn a verse: first letters, missing words, words in order, your own voice",
-    "What you highlighted weeks ago comes back on the Today page",
-    "Ask now has 116 topics from A to Z",
-    "Sharing a lecture takes only a few seconds"
+    "New buttons on the Today page, in a new order: Getting ready, Bhagavatam lecture, Housework and Travel are there. You can still move them",
+    "What you add yourself, you can now also remove: hold the button and let go",
+    "The pastimes now really fit the feeling you choose. Each one that has a feeling was read again",
+    "The Library now has only Srila Prabhupada's works. The memories of his disciples are all in Pastimes",
+    "Trips: Vraja is complete, with 161 new places and more than 350 new pastimes. Many corrections"
   ]
 }
