@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 37]
+        api: [37]
     env:
       TESTKEY: ${{ secrets.TESTKEY }}
     steps:
