@@ -1,14 +1,15 @@
 {
-  "code": 25,
-  "name": "1.15",
-  "sha256": "e82ba480331ebb25ae24def004896e36f7c587f117ca719d3b2a51cb77e771b9",
-  "size": 5294094,
+  "code": 26,
+  "name": "2.0",
+  "sha256": "98ea72c0755d35f2a59b16cb87486a58f260a1c412524bd070f8eecdafae6c4f",
+  "size": 6883636,
   "file": "Suyantrita.apk",
   "notes": [
-    "New buttons on the Today page, in a new order: Getting ready, Bhagavatam lecture, Housework and Travel are there. You can still move them",
-    "What you add yourself, you can now also remove: hold the button and let go",
-    "The pastimes now really fit the feeling you choose. Each one that has a feeling was read again",
-    "The Library now has only Srila Prabhupada's works. The memories of his disciples are all in Pastimes",
-    "Trips: Vraja is complete, with 161 new places and more than 350 new pastimes. Many corrections"
+    "A new look: one wheel opens everything, and every part of the app has its own colour. Your hours, notes and settings stay as they were",
+    "The app starts in light colours. For dark colours open Settings. Pull any menu down with the finger to close it",
+    "Bhagavad-gita: a mind map for each of the 18 chapters. When you finish a chapter, you see its map and the next one",
+    "Kirtan: read the words and the meaning of many songs while you listen",
+    "Read: Srila Prabhupada's own Back to Godhead, 1944 to 1960, and his later articles. Swipe to the next verse",
+    "Lectures show how long each one takes. On this day has his own diaries of 1965 and 1966"
   ]
 }
