@@ -5,7 +5,7 @@ on:
     branches: [tests]
 permissions:
   contents: write
-concurrency: { group: tests-diag, cancel-in-progress: true }
+concurrency: { group: tests, cancel-in-progress: true }
 jobs:
   offered:
     runs-on: ubuntu-latest
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [37]
+        api: [36, 37]
     env:
       TESTKEY: ${{ secrets.TESTKEY }}
     steps:
