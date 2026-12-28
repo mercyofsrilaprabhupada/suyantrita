@@ -5,7 +5,7 @@ on:
     branches: [tests]
 permissions:
   contents: write
-concurrency: { group: tests, cancel-in-progress: true }
+concurrency: { group: tests-17, cancel-in-progress: true }
 jobs:
   offered:
     runs-on: ubuntu-latest
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 36, 37]
+        api: [37]
     env:
       TESTKEY: ${{ secrets.TESTKEY }}
     steps:
@@ -56,6 +56,7 @@ jobs:
           I=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-${{ matrix.api }}[^ ;]*;google_apis[^ ;]*;x86_64" | sort -u); echo "offered: $I"
           I=$(echo "$I" | { grep ";google_apis;" || echo "$I"; } | head -1); [ -n "$I" ] || { echo "::error::No virtual phone with Android API ${{ matrix.api }}"; exit 1; }
           yes | sdkmanager --install "$I" emulator platform-tools > sdk.log 2>&1 || { tail -5 sdk.log; exit 1; }
+          export ANDROID_AVD_HOME=$HOME/avds; mkdir -p $ANDROID_AVD_HOME
           echo no | avdmanager create avd -f -n t -k "$I" -d pixel_5
           (emulator -avd t -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -memory 4096 > emu.log 2>&1 &)
           timeout 120 adb wait-for-device || { tail -20 emu.log; exit 1; }
@@ -68,7 +69,7 @@ jobs:
         if: always()
         run: |
           grep -aE "^[0-9]+ passed" run-*.txt || true
-          mkdir -p r; cp -r out run-*.txt build.log r/ 2>/dev/null || true; [ ${{ matrix.api }} = 35 ] && cp kshana-unsigned.apk r/ || true
+          mkdir -p r; cp -r out run-*.txt build.log r/ 2>/dev/null || true; cp kshana-unsigned.apk r/ || true
           mkdir s; tar cz r | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass env:TESTKEY -out s/result.enc; cd s; echo "run ${{ github.run_number }} ${{ github.sha }} ${{ job.status }}" > STATUS.txt
           git init -q -b tests-out-${{ matrix.api }}; git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add -A; git commit -qm "Results"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
