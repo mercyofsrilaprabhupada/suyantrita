@@ -1,5 +1,6 @@
-New buttons on the Today page, in a new order: Getting ready, Bhagavatam lecture, Housework and Travel are there. You can still move them
-What you add yourself, you can now also remove: hold the button and let go
-The pastimes now really fit the feeling you choose. Each one that has a feeling was read again
-The Library now has only Srila Prabhupada's works. The memories of his disciples are all in Pastimes
-Trips: Vraja is complete, with 161 new places and more than 350 new pastimes. Many corrections
+A new look: one wheel opens everything, and every part of the app has its own colour. Your hours, notes and settings stay as they were
+The app starts in light colours. For dark colours open Settings. Pull any menu down with the finger to close it
+Bhagavad-gita: a mind map for each of the 18 chapters. When you finish a chapter, you see its map and the next one
+Kirtan: read the words and the meaning of many songs while you listen
+Read: Srila Prabhupada's own Back to Godhead, 1944 to 1960, and his later articles. Swipe to the next verse
+Lectures show how long each one takes. On this day has his own diaries of 1965 and 1966
