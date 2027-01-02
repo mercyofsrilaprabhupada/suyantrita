@@ -12,19 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
-          nproc; grep -m1 'model name' /proc/cpuinfo; sudo apt-get -qq install -y espeak-ng sox ffmpeg >/dev/null; cp -r voicetest /tmp/vt; mkdir -p /tmp/vt/out
-          T="--extra-index-url https://download.pytorch.org/whl/cpu"
-          python -m venv /tmp/k; /tmp/k/bin/pip install -q $T torch==2.6.0+cpu kokoro soundfile faster-whisper librosa 2>&1 | tail -3
-          python -m venv /tmp/q; /tmp/q/bin/pip install -q $T torch==2.6.0+cpu torchaudio==2.6.0+cpu qwen-tts soundfile 2>&1 | tail -3
-          python -m venv /tmp/c; /tmp/c/bin/pip install -q setuptools==75.8.0 $T torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts soundfile 2>&1 | tail -3
-      - run: cd /tmp/vt && /tmp/k/bin/python kok.py 2>&1 | tail -30
-        continue-on-error: true
-      - run: cd /tmp/vt && timeout 75m /tmp/q/bin/python qwen.py 2>&1 | tail -30
-        continue-on-error: true
-      - run: cd /tmp/vt && timeout 45m /tmp/c/bin/python chat.py 2>&1 | tail -30
-        continue-on-error: true
-      - if: always()
-        run: |
-          cd /tmp/vt; /tmp/k/bin/python check.py 2>&1 | tail -40; for f in out/*.wav; do ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-2 -ar 48000 -b:a 96k ${f%.wav}.mp3; ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-2 -ar 48000 -c:a libopus -b:a 24k ${f%.wav}.opus; done; ls -l out
-          cd $GITHUB_WORKSPACE; mkdir -p voicetest/out; cp /tmp/vt/out/*.{mp3,opus,json} voicetest/out/
-          git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add voicetest/out; git commit -qm "Voice test results"; git push -q
+          pip install -q faster-whisper librosa 2>&1 | tail -2; cd voicetest; python check.py 2>&1 | tail -40
+          git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add out; git commit -qm "Voice check results"; git push -q
