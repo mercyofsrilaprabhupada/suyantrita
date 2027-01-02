@@ -8,7 +8,7 @@ jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    strategy: { fail-fast: false, matrix: { v: [q1, q2, q3, kok] } }
+    strategy: { fail-fast: false, matrix: { v: [q_omega, q_psi, c_omega, c_psi] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,10 +16,11 @@ jobs:
       - run: |
           sudo apt-get -qq install -y espeak-ng sox ffmpeg >/dev/null; cp -r voicetest /tmp/vt; mkdir -p /tmp/vt/out
           T="--extra-index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchaudio==2.6.0+cpu"
-          python -m venv /tmp/g; if [ ${{ matrix.v }} = kok ]; then P=kokoro; else P=qwen-tts; fi; /tmp/g/bin/pip install -q $T $P soundfile 2>&1 | tail -3
+          python -m venv /tmp/g; V=${{ matrix.v }}; case $V in q*) P=qwen-tts;; *) P="chatterbox-tts setuptools==75.8.0";; esac; /tmp/g/bin/pip install -q $T $P soundfile 2>&1 | tail -3
+          python -m venv /tmp/k; /tmp/k/bin/pip install -q $T kokoro soundfile 2>&1 | tail -3
           python -m venv /tmp/c; /tmp/c/bin/pip install -q $T faster-whisper librosa speechbrain==1.0.3 'huggingface_hub<1' 2>&1 | tail -3
-      - run: cd /tmp/vt && timeout 50m /tmp/g/bin/python gen.py ${{ matrix.v }} 2>&1 | tail -20
+      - run: cd /tmp/vt && V=${{ matrix.v }} && /tmp/k/bin/python gen.py ${V#*_} 2>&1 | tail -5 && timeout 50m /tmp/g/bin/python gen.py ${{ matrix.v }} 2>&1 | tail -20
       - run: |
           cd /tmp/vt; /tmp/c/bin/python check.py 2>&1 | tail -30; for f in out/*.wav; do ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-2 -ar 48000 -b:a 96k ${f%.wav}.mp3; done
-          cd $GITHUB_WORKSPACE; mkdir -p voicetest/out; [ ${{ matrix.v }} = q1 ] || rm -f /tmp/vt/out/voice1.json; cp /tmp/vt/out/*.{mp3,json} voicetest/out/
+          cd $GITHUB_WORKSPACE; mkdir -p voicetest/out; cp /tmp/vt/out/*.{mp3,json} voicetest/out/
           git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add voicetest/out; git commit -qm "Voice test results ${{ matrix.v }}"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+2)); done
