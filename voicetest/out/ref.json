@@ -1,1 +1,9 @@
-{"name": "ref", "audio_s": 13.54, "make_s": 111.66210198402405, "min_per_min": 8.246831756574894}
+{
+ "name": "ref",
+ "audio_s": 13.54,
+ "make_s": 111.66210198402405,
+ "min_per_min": 8.246831756574894,
+ "pitch_hz": 109.36663561799418,
+ "pitch_sd_semitones": 3.565649021030599,
+ "heard": "Listen carefully, for this is a matter of life and death. The wise man is not disturbed by the changes of this world. He remains steady, he remains kind, and he remembers the eternal soul."
+}
