@@ -1,0 +1,25 @@
+name: Voice test
+on: { push: { branches: [claude/project-thread-b8cn2i], paths: [voicetest/gen.py] } }
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { v: [vc, clone] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq install -y espeak-ng sox ffmpeg >/dev/null; cp -r voicetest /tmp/vt; cd /tmp/vt; mkdir -p out
+          T="--extra-index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchaudio==2.6.0+cpu"
+          python -m venv /tmp/k; /tmp/k/bin/pip install -q $T kokoro soundfile librosa faster-whisper 2>&1 | tail -3
+          python -m venv /tmp/c; /tmp/c/bin/pip install -q $T chatterbox-tts setuptools==75.8.0 soundfile 2>&1 | tail -3
+          /tmp/k/bin/python gen.py verse 2>&1 | tail -12; ls -l verse.wav
+          if [ ${{ matrix.v }} = clone ]; then sed -i "s/^    from chatterbox.tts import/    sys.exit()\n&/" gen.py; python -m venv /tmp/q; /tmp/q/bin/pip install -q $T qwen-tts soundfile 2>&1 | tail -3; fi
+          /tmp/c/bin/python gen.py vc 2>&1 | tail -12
+          if [ ${{ matrix.v }} = clone ]; then rm -f out/*; /tmp/q/bin/python gen.py clone 2>&1 | tail -12; fi
+          /tmp/k/bin/python check.py 2>&1 | tail -20
+          for f in out/*.wav; do ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-2 -ar 48000 -b:a 96k ${f%.wav}.mp3; done
+          cd $GITHUB_WORKSPACE; mkdir -p voicetest/out; cp /tmp/vt/out/*.{mp3,json} voicetest/out/
+          git config user.name Suyantrita; git config user.email app@suyantrita.invalid; git add voicetest/out; git commit -qm "Voice test results ${{ matrix.v }}"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%8+2)); done
